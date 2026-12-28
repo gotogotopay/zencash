@@ -3,34 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZENCASH — Pièces TikTok</title>
+  <title>ZENCASH – Pièces TikTok</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 520px; margin: 24px auto; padding: 16px; background: #111; color: #fff; }
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 24px auto; padding: 16px; background: #121212; color: #fff; }
     .card { background: #1e1e1e; padding: 16px; border-radius: 12px; }
-    label { display: block; margin-top: 12px; font-size: 14px; }
-    input, select, button { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 0; font-size: 16px; }
-    button { background: #ff6600; color: #fff; font-weight: bold; margin-top: 16px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, button { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: none; box-sizing: border-box; font-size: 15px; }
+    button { background: #ff6600; color: #fff; font-weight: bold; margin-top: 16px; cursor: pointer; }
     .note { font-size: 13px; color: #ccc; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>ZENCASH</h1>
-    <p>Achat de pièces TikTok — Paiement Orange Money (Guinée-Bissau).</p>
+    <p>Achat de pièces TikTok – Paiement Orange Money (Guinée-Bissau).</p>
+
     <label for="pack">Pack de pièces</label>
     <select id="pack">
       <option>70 pièces TikTok</option>
       <option>350 pièces TikTok</option>
       <option>1320 pièces TikTok</option>
     </select>
+
     <label for="tiktok">Identifiant TikTok (@utilisateur)</label>
-    <input id="tiktok" type="text" placeholder="@exemple" />
+    <input id="tiktok" type="text" placeholder="@utilisateur" />
+
     <label for="phone">Numéro Orange Money</label>
-    <input id="phone" type="tel" placeholder="+245 ..." />
-    <button type="button" onclick="alert('Demande enregistrée en brouillon (v1). Vérification Orange Money à venir.')">
-      Continuer vers Orange Money
-    </button>
-    <p class="note">Maquette v1 sans installation — livraison par fournisseur autorisé.</p>
+    <input id="phone" type="tel" placeholder="+245..." />
+
+    <button id="whatsappBtn" type="button">Continuer vers Orange Money</button>
+
+    <p class="note">Livraison par fournisseur autorisé – ouverture du récapitulatif sur WhatsApp.</p>
   </div>
+
+  <script>
+    const btn = document.getElementById("whatsappBtn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        const pack = document.getElementById("pack")?.value || "70 pièces TikTok";
+        const tiktok = (document.getElementById("tiktok")?.value || "").trim();
+        const phone = (document.getElementById("phone")?.value || "").trim();
+        const numeroWhatsApp = "245956269133"; // Remplacez par votre numéro WhatsApp sans +
+
+        const message =
+          "Commande ZENCASH\n" +
+          "Pack : " + pack + "\n" +
+          "TikTok : " + tiktok + "\n" +
+          "Orange Money : " + phone;
+
+        const url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+        window.location.href = url;
+      });
+    }
+  </script>
 </body>
 </html>
